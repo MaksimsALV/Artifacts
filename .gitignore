@@ -35,9 +35,6 @@ build/
 # Ignore config
 /config/
 
-# Ignore application.properties
-src/main/resources/application.properties
-
 # Ignore tests
 src/test/java/com/artifacts/MethodDebug.java
 
@@ -47,4 +44,4 @@ src/test/java/com/artifacts/MethodDebug.java
 # Logs
 logs/*
 !logs/.gitkeep
-/src/main/resources/data/
+/src/main/resources/data/*.json
