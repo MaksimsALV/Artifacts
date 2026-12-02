@@ -45,6 +45,7 @@ public class CacheMonsters {
     }
 
     private void saveMonstersToFile(List<MonsterSchema> monsters) throws IOException {
+        Files.createDirectories(MONSTERS.getParent());
         if (Files.notExists(MONSTERS)) {
             Files.createFile(MONSTERS);
         }

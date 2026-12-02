@@ -45,6 +45,7 @@ public class CacheNpcsItems {
     }
 
     private void saveNpcsItemsToFile(List<NPCItemSchema> npcsItems) throws IOException {
+        Files.createDirectories(NPCS_ITEMS.getParent());
         if (Files.notExists(NPCS_ITEMS)) {
             Files.createFile(NPCS_ITEMS);
         }

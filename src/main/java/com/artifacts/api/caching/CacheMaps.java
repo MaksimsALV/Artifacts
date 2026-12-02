@@ -45,6 +45,7 @@ public class CacheMaps {
     }
 
     private void saveMapsToFile(List<MapSchema> maps) throws IOException {
+        Files.createDirectories(MAPS.getParent());
         if (Files.notExists(MAPS)) {
             Files.createFile(MAPS);
         }

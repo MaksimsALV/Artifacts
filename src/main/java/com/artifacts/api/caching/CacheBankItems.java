@@ -54,6 +54,7 @@ public class CacheBankItems {
     }
 
     private void saveBankItemsToFile(List<SimpleItemSchema> items) throws IOException {
+        Files.createDirectories(BANK_ITEMS.getParent());
         if (Files.notExists(BANK_ITEMS)) {
             Files.createFile(BANK_ITEMS);
         }

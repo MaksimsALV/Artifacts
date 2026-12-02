@@ -45,6 +45,7 @@ public class CacheItems {
     }
 
     private void saveItemsToFile(List<ItemSchema> items) throws IOException {
+        Files.createDirectories(ITEMS.getParent());
         if (Files.notExists(ITEMS)) {
             Files.createFile(ITEMS);
         }

@@ -45,6 +45,7 @@ public class CacheResources {
     }
 
     private void saveResourcesToFile(List<ResourceSchema> resources) throws IOException {
+        Files.createDirectories(RESOURCES.getParent());
         if (Files.notExists(RESOURCES)) {
             Files.createFile(RESOURCES);
         }

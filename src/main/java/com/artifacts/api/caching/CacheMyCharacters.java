@@ -54,6 +54,7 @@ public class CacheMyCharacters {
     }
 
     private void saveCharactersToFile(List<CharacterSchema> characters) throws IOException {
+        Files.createDirectories(CHARACTERS.getParent());
         if (Files.notExists(CHARACTERS)) {
             Files.createFile(CHARACTERS);
         }

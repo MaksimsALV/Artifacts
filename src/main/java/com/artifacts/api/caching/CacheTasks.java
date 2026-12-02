@@ -45,6 +45,7 @@ public class CacheTasks {
     }
 
     private void saveTasksToFile(List<TaskFullSchema> tasks) throws IOException {
+        Files.createDirectories(TASKS.getParent());
         if (Files.notExists(TASKS)) {
             Files.createFile(TASKS);
         }
