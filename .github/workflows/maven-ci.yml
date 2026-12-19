@@ -47,4 +47,4 @@ jobs:
           echo "${{ vars.SERVER_HOST_KEY }}" >> ~/.ssh/known_hosts
 
       - name: Copy jar to server
-        run: scp target/*.jar ${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}:/opt/artifactsapp/app.jar
+        run: scp target/*.jar ${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}:/opt/artifactsapp/artifactsapp.jar
