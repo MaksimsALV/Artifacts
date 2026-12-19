@@ -23,3 +23,28 @@ jobs:
 
       - name: Test
         run: mvn test
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Package
+        run: mvn package
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ vars.SERVER_HOST_KEY }}" >> ~/.ssh/known_hosts
+
+      - name: Copy jar to server
+        run: scp target/*.jar ${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}:/opt/artifactsapp/app.jar
