@@ -1,19 +1,16 @@
-
 package com.artifacts.tools;
 
-import static com.artifacts.tools.Delay.delay;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
+@Component
+@RequiredArgsConstructor
 public class Retry {
-    public static final int RETRY_ATTEMPTS = 7;
-    public static final int RETRY_DELAY = 10;
+    private final Sleep sleep;
 
-    public static boolean retry(int count) {
-        if (count >= RETRY_ATTEMPTS) {
-            return false;
-        } else {
-            delay(RETRY_DELAY);
-            return true;
-        }
+    public void retry() {
+        final int delay = 10;
+        System.out.println("retry attempt");
+        sleep.sleep(null, delay);
     }
 }
-
